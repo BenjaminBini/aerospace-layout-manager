@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aerospace Layout Visualizations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: 'SF Mono', Monaco, monospace; 
+            margin: 0 auto; 
+            padding: 20px;
+            background: #1e1e1e; 
+            color: #fff; 
+            overflow-x: auto;
+        }
+        .area { margin: 40px 0; page-break-after: always; }
+        .area h2 { color: #61dafb; margin-bottom: 10px; }
+        .area-info { color: #888; margin-bottom: 20px; }
+        .layout-container { 
+            border: 2px solid #444; 
+            padding: 10px; 
+            margin: 10px 0;
+            background: #2d2d2d;
+            position: relative;
+            min-width: 200px;
+        }
+        .layout-container.h-tiles-container { 
+            border-color: #93c5fd;
+            height: 100%;
+        }
+        .layout-container.v-tiles-container { 
+            border-color: #86efac;
+        }
+        .layout-container.accordion.h-accordion { 
+            border-color: #fca5a5;
+        }
+        .layout-container.accordion.v-accordion { 
+            border-color: #fdba74;
+        }
+        .layout-label { 
+            position: absolute; 
+            top: -10px; 
+            left: 10px; 
+            background: #1e1e1e; 
+            padding: 2px 8px; 
+            font-size: 12px; 
+            color: #61dafb;
+            border: 1px solid #444;
+        }
+        .layout-container.h-tiles-container > .layout-label { 
+            color: #93c5fd !important;
+            border-color: #93c5fd !important;
+        }
+        .layout-container.v-tiles-container > .layout-label { 
+            color: #86efac !important;
+            border-color: #86efac !important;
+        }
+        .layout-container.h-accordion > .layout-label { 
+            color: #fca5a5 !important;
+            border-color: #fca5a5 !important;
+        }
+        .layout-container.v-accordion > .layout-label { 
+            color: #fdba74 !important;
+            border-color: #fdba74 !important;
+        }
+        .h-tiles { display: flex; flex-direction: row; gap: 10px; min-height: 100px; height: 100%; }
+        .v-tiles { display: flex; flex-direction: column; gap: 10px; min-height: 100px; }
+        .h-tiles > * { flex: 1; }
+        .v-tiles > * { flex: 1; min-height: 0; }
+        
+        /* Container width based on viewport */
+        @media (min-width: 1400px) {
+            body { max-width: 1200px; }
+        }
+        
+        @media (max-width: 1399px) and (min-width: 1024px) {
+            body { max-width: 900px; }
+        }
+        
+        @media (max-width: 1023px) and (min-width: 768px) {
+            body { max-width: 700px; }
+        }
+        
+        @media (max-width: 767px) {
+            body { max-width: 600px; min-width: 600px; }
+        }
+        .window { 
+            background: #0d1117; 
+            border: 1px solid #30363d; 
+            padding: 20px; 
+            text-align: center; 
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 60px;
+        }
+        .window-id { font-weight: bold; color: #f85149; }
+        .window-app { font-size: 12px; color: #7c3aed; margin-top: 5px; }
+        .accordion { 
+            position: relative; 
+            border: 2px solid #7c3aed; 
+            flex: 1;
+        }
+        .accordion-content {
+            position: relative;
+            height: 100%;
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+        }
+        .accordion-window { 
+            background: #0d1117; 
+            border: 1px solid #30363d; 
+            padding: 20px; 
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 80px;
+            flex: 1;
+            box-sizing: border-box;
+        }
+        .accordion-window .layout-container {
+            height: 100%;
+            box-sizing: border-box;
+        }
+        .accordion-window.hidden {
+            display: none;
+        }
+        .layout-container.hidden {
+            display: none;
+        }
+        .accordion-nav-group {
+            position: absolute;
+            display: flex;
+            gap: 4px;
+            z-index: 10;
+        }
+        .h-accordion .accordion-nav-group {
+            top: 5px;
+            right: 5px;
+        }
+        .v-accordion .accordion-nav-group {
+            bottom: 5px;
+            right: 5px;
+        }
+        .accordion-nav {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .accordion-nav:hover:not(:disabled) {
+            background: #a855f7;
+        }
+        .accordion-nav:disabled {
+            background: #4b5563;
+            color: #6b7280;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .accordion-counter {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            background: #374151;
+            color: #9ca3af;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🚀 Aerospace Layout Manager - Visual Configurations</h1>
+
+<div id="generated-content">
+    <!-- Content will be generated by JavaScript -->
+</div>
+
+<div style="margin-top: 40px; padding: 20px; background: #2d2d2d; border: 1px solid #444;">
+    <h3>📋 Interactive Accordion Navigation</h3>
+    <p><strong>Click the arrow buttons</strong> to navigate through stacked windows in accordions:</p>
+    <ul>
+        <li><strong>Horizontal Accordion (→):</strong> Click top-right arrow to cycle through horizontally stacked windows</li>
+        <li><strong>Vertical Accordion (↓):</strong> Click bottom-right arrow to cycle through vertically stacked windows</li>
+    </ul>
+    <p><em>The counter (1/2, 1/3, etc.) shows current position in the stack. This simulates AeroSpace's accordion behavior where only one window is visible at a time.</em></p>
+</div>
+
+<script>
+// Auto-generate visualization from JSON
+function generateVisualizationFromJSON(configData) {
+    let windowCount = 0;
+    
+    function getAppName(bundleId) {
+        const appNames = {
+            'com.googlecode.iterm2': 'iTerm2',
+            'com.apple.finder': 'Finder',
+            'com.google.Chrome': 'Chrome'
+        };
+        return appNames[bundleId] || 'Unknown App';
+    }
+    
+    function countWindows(items) {
+        let count = 0;
+        for (const item of items) {
+            if (item.bundleId) {
+                count++;
+            } else if (item.items) {
+                count += countWindows(item.items);
+            }
+        }
+        return count;
+    }
+    
+    function getContainerClass(layout) {
+        if (layout === 'h_tiles') return 'h-tiles-container';
+        if (layout === 'v_tiles') return 'v-tiles-container';
+        if (layout === 'h_accordion') return 'accordion h-accordion';
+        if (layout === 'v_accordion') return 'accordion v-accordion';
+        return '';
+    }
+    
+    function generateAccordionNavigation(layout, itemCount) {
+        const isVertical = layout === 'v_accordion';
+        const prevArrow = isVertical ? '↑' : '←';
+        const nextArrow = isVertical ? '↓' : '→';
+        
+        return `
+            <div class="accordion-counter">1/${itemCount}</div>
+            <div class="accordion-nav-group">
+                <button class="accordion-nav" onclick="navigateAccordion(this, -1)" disabled>${prevArrow}</button>
+                <button class="accordion-nav" onclick="navigateAccordion(this, 1)"${itemCount === 1 ? ' disabled' : ''}>${nextArrow}</button>
+            </div>
+        `;
+    }
+    
+    function generateItems(items, parentLayout) {
+        if (!Array.isArray(items)) {
+            return [];
+        }
+        
+        const isParentAccordion = parentLayout && (parentLayout === 'h_accordion' || parentLayout === 'v_accordion');
+        
+        return items.map((item, index) => {
+            if (item.bundleId && item.displayedId) {
+                // Single window
+                const windowClass = isParentAccordion ? 'accordion-window' : 'window';
+                const hiddenClass = isParentAccordion && index > 0 ? ' hidden' : '';
+                const dataAttr = isParentAccordion ? ` data-window="${index}"` : '';
+                
+                return `
+                    <div class="${windowClass}${hiddenClass}"${dataAttr}>
+                        <div class="window-id">${item.displayedId}</div>
+                        <div class="window-app">${getAppName(item.bundleId)}</div>
+                    </div>`;
+            } else if (item.layout && item.items) {
+                // Container
+                const containerClass = getContainerClass(item.layout);
+                const isAccordion = item.layout.includes('accordion');
+                const hiddenClass = isParentAccordion && index > 0 ? ' hidden' : '';
+                const dataAttr = isParentAccordion ? ` data-window="${index}"` : '';
+                
+                
+                if (isAccordion) {
+                    const navigation = generateAccordionNavigation(item.layout, item.items.length);
+                    const accordionItems = generateItems(item.items, item.layout);
+                    
+                    return `
+                        <div class="layout-container ${containerClass}${hiddenClass}"${dataAttr}>
+                            <div class="layout-label">${item.layout}</div>
+                            <div class="accordion-content">
+                                ${navigation}
+                                ${Array.isArray(accordionItems) ? accordionItems.join('') : accordionItems}
+                            </div>
+                        </div>`;
+                } else {
+                    const childItems = generateItems(item.items, item.layout);
+                    const flexClass = item.layout === 'h_tiles' ? 'h-tiles' : 'v-tiles';
+                    
+                    return `
+                        <div class="layout-container ${containerClass}${hiddenClass}"${dataAttr}>
+                            <div class="layout-label">${item.layout}</div>
+                            <div class="${flexClass}">
+                                ${Array.isArray(childItems) ? childItems.join('') : childItems}
+                            </div>
+                        </div>`;
+                }
+            }
+            return ''; // Return empty string for invalid items
+        }).filter(item => item !== ''); // Remove empty items
+    }
+    
+    function generateArea(areaName, areaConfig) {
+        const totalWindows = countWindows(areaConfig.items);
+        const mainContainerClass = getContainerClass(areaConfig.layout);
+        const mainFlexClass = areaConfig.layout === 'h_tiles' ? 'h-tiles' : 'v-tiles';
+        const items = generateItems(areaConfig.items, areaConfig.layout);
+        const itemsHTML = Array.isArray(items) ? items.join('') : items;
+        
+        return `
+            <div class="area">
+                <h2>"${areaName}" Area</h2>
+                <div class="area-info">Target Workspace: ${areaConfig.targetWorkspaceId} | Layout: ${areaConfig.layout} | Windows: ${totalWindows}</div>
+                
+                <div class="layout-container main-container ${mainContainerClass}">
+                    <div class="layout-label">${areaConfig.layout} (main)</div>
+                    <div class="${mainFlexClass}">
+                        ${itemsHTML}
+                    </div>
+                </div>
+            </div>`;
+    }
+    
+    // Generate all areas
+    const areasHTML = Object.entries(configData.areas)
+        .map(([name, config]) => generateArea(name, config))
+        .join('\n\n');
+    
+    return areasHTML;
+}
+
+function navigateAccordion(button, direction) {
+    const navGroup = button.parentElement;
+    const content = navGroup.parentElement;
+    // Get all direct children of accordion-content that are accordion items (windows or containers)
+    const accordionItems = Array.from(content.children).filter(child => 
+        child.classList.contains('accordion-window') || 
+        (child.classList.contains('layout-container') && child.hasAttribute('data-window'))
+    );
+    const counter = content.querySelector('.accordion-counter');
+    const [prevBtn, nextBtn] = navGroup.querySelectorAll('.accordion-nav');
+    
+    // Find current visible item
+    let currentIndex = 0;
+    accordionItems.forEach((item, index) => {
+        if (!item.classList.contains('hidden')) {
+            currentIndex = index;
+        }
+    });
+    
+    // Calculate new index
+    const newIndex = currentIndex + direction;
+    
+    // Don't navigate if out of bounds
+    if (newIndex < 0 || newIndex >= accordionItems.length) {
+        return;
+    }
+    
+    // Hide current item and show new item
+    accordionItems[currentIndex].classList.add('hidden');
+    accordionItems[newIndex].classList.remove('hidden');
+    
+    // Update counter
+    counter.textContent = `${newIndex + 1}/${accordionItems.length}`;
+    
+    // Update button disabled states
+    prevBtn.disabled = (newIndex === 0);
+    nextBtn.disabled = (newIndex === accordionItems.length - 1);
+}
+
+// Load and generate visualization
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('layouts.json')
+        .then(response => response.json())
+        .then(config => {
+            const html = generateVisualizationFromJSON(config);
+            document.getElementById('generated-content').innerHTML = html;
+        })
+        .catch(error => {
+            console.error('Error loading layouts.json:', error);
+            document.getElementById('generated-content').innerHTML = 
+                '<div class="area"><h2>Error</h2><p>Could not load layouts.json file.</p></div>';
+        });
+});
+</script>
+
+</body>
+</html>
